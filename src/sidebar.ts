@@ -47,7 +47,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
         await this.controller.setModel(m.value);
         break;
       case 'openSettings':
-        await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:local.spindle');
+        await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:Natsuki.spindle');
         break;
     }
   }

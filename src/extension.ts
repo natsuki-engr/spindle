@@ -52,7 +52,7 @@ export function activate(ctx: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand('spindle.showLog', () => log.show()),
     vscode.commands.registerCommand('spindle.openSettings', () =>
-      vscode.commands.executeCommand('workbench.action.openSettings', '@ext:local.spindle'),
+      vscode.commands.executeCommand('workbench.action.openSettings', '@ext:Natsuki.spindle'),
     ),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('spindle')) {

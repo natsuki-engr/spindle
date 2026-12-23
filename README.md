@@ -2,6 +2,12 @@
 
 Write emails and Slack messages in VS Code with inline completions grounded in your Claude Code conversation. Completions run through the `claude` CLI, signed in with your Claude subscription.
 
+## Requirements
+
+- [Claude Code](https://claude.com/claude-code) installed, with the `claude` command signed in to a Claude subscription. Spindle looks for it on `PATH` and in the usual install locations; set `spindle.cliPath` if it lives elsewhere.
+- Each completion is one `claude -p` request and counts toward your plan's usage limits.
+- Spindle is an independent project and is not affiliated with or endorsed by Anthropic.
+
 ## Usage
 
 1. Open Spindle from the Activity Bar.

@@ -3,13 +3,30 @@
   "displayName": "Spindle",
   "description": "Inline completion for emails and Slack messages, grounded in your Claude Code conversation",
   "version": "0.1.0",
-  "publisher": "local",
-  "private": true,
+  "publisher": "Natsuki",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/natsuki-engr/spindle"
+  },
+  "homepage": "https://github.com/natsuki-engr/spindle#readme",
+  "bugs": {
+    "url": "https://github.com/natsuki-engr/spindle/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude code",
+    "completion",
+    "inline completion",
+    "writing",
+    "email",
+    "slack"
+  ],
   "engines": {
     "vscode": "^1.100.0"
   },
   "categories": [
+    "AI",
     "Other"
   ],
   "main": "./out/src/extension.js",
@@ -178,6 +195,7 @@
     "@types/vscode": "~1.100.0",
     "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^3.0.0",
+    "ovsx": "^1.5.0",
     "typescript": "^5.9.0"
   },
   "icon": "media/icon.png",

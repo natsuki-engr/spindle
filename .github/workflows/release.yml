@@ -1,0 +1,77 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump (none = release the version in package.json as is)'
+        required: true
+        default: patch
+        type: choice
+        options:
+          - none
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: jdx/mise-action@v3
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+
+      - name: Bump version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "$BUMP" != none ]; then
+            pnpm version "$BUMP" --no-git-tag-version
+          fi
+          version=$(node -p "require('./package.json').version")
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already tagged" >&2
+            exit 1
+          fi
+          if [ "$BUMP" != none ]; then
+            git commit -am "release v$version"
+          fi
+          git tag "v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - run: pnpm run package
+
+      - name: Publish to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_TOKEN }}
+        run: pnpm exec vsce publish --no-dependencies --packagePath "spindle-${{ steps.version.outputs.version }}.vsix"
+
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_TOKEN }}
+        run: pnpm exec ovsx publish "spindle-${{ steps.version.outputs.version }}.vsix"
+
+      - name: Push the tag and create a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git push origin HEAD "v$VERSION"
+          gh release create "v$VERSION" "spindle-$VERSION.vsix" --title "v$VERSION" --generate-notes
