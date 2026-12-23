@@ -1,0 +1,4 @@
+allowBuilds:
+  # only needed for `vsce login` (keychain) and signing; packaging works without them
+  keytar: false
+  '@vscode/vsce-sign': false

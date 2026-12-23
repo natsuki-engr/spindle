@@ -19,11 +19,13 @@ Write emails and Slack messages in VS Code with inline completions grounded in y
 
 ## Development
 
+Requires [pnpm](https://pnpm.io). pnpm downloads the Node.js version pinned in `package.json` (`devEngines.runtime`) and uses it for all scripts.
+
 ```sh
-npm install
-npm test           # unit tests
-npm run test:e2e   # integration tests in VS Code (calls claude)
-npm run package    # builds spindle-x.y.z.vsix
+pnpm install
+pnpm test            # unit tests
+pnpm test:e2e        # integration tests in VS Code (calls claude)
+pnpm run package     # builds spindle-x.y.z.vsix
 ```
 
 `bench/` holds the benchmark scripts and results used to choose the approach.

@@ -184,5 +184,13 @@
   "galleryBanner": {
     "color": "#1B1F3B",
     "theme": "dark"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.x",
+      "onFail": "download"
+    }
   }
 }
