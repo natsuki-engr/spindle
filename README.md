@@ -19,7 +19,7 @@ Write emails and Slack messages in VS Code with inline completions grounded in y
 
 ## Development
 
-Requires [pnpm](https://pnpm.io). pnpm downloads the Node.js version pinned in `package.json` (`devEngines.runtime`) and uses it for all scripts.
+Node.js and pnpm versions are pinned in `mise.toml`. With [mise](https://mise.jdx.dev) installed, run `mise install` first.
 
 ```sh
 pnpm install
