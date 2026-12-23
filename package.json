@@ -1,0 +1,188 @@
+{
+  "name": "spindle",
+  "displayName": "Spindle",
+  "description": "Inline completion for emails and Slack messages, grounded in your Claude Code conversation",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "spindle",
+          "title": "Spindle",
+          "icon": "media/spindle.svg"
+        }
+      ]
+    },
+    "views": {
+      "spindle": [
+        {
+          "type": "webview",
+          "id": "spindle.sidebar",
+          "name": "Spindle"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "spindle.trigger",
+        "title": "Spindle: Complete"
+      },
+      {
+        "command": "spindle.toggleMode",
+        "title": "Spindle: Toggle Auto/Manual"
+      },
+      {
+        "command": "spindle.showLog",
+        "title": "Spindle: Show Log"
+      },
+      {
+        "command": "spindle.openSettings",
+        "title": "Spindle: Open Settings",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "spindle.openSettings",
+          "when": "view == spindle.sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "spindle.trigger",
+        "key": "ctrl+alt+l",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
+    "configuration": {
+      "title": "Spindle",
+      "properties": {
+        "spindle.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Spindle."
+        },
+        "spindle.mode": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "auto"
+          ],
+          "enumDescriptions": [
+            "Complete on shortcut (Ctrl+Alt+L).",
+            "Complete when you stop typing."
+          ],
+          "default": "manual",
+          "description": "How completions are triggered."
+        },
+        "spindle.autoDelayMs": {
+          "type": "number",
+          "default": 800,
+          "minimum": 100,
+          "description": "In auto mode, how long to wait after you stop typing (ms)."
+        },
+        "spindle.model": {
+          "type": "string",
+          "enum": [
+            "haiku",
+            "sonnet",
+            "opus"
+          ],
+          "default": "haiku",
+          "description": "Model used for completions."
+        },
+        "spindle.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "markdown",
+            "plaintext"
+          ],
+          "description": "Language IDs where completions are shown."
+        },
+        "spindle.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/.env*",
+            "**/*.key",
+            "**/*.pem"
+          ],
+          "description": "Glob patterns of files whose content is never sent."
+        },
+        "spindle.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the claude executable. Leave empty to detect it automatically."
+        },
+        "spindle.timeoutMs": {
+          "type": "number",
+          "default": 15000,
+          "minimum": 1000,
+          "description": "Stop generating after this long (ms)."
+        },
+        "spindle.log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Log timing and cache usage to the Output panel."
+        },
+        "spindle.maxChars.auto": {
+          "type": "number",
+          "default": 80,
+          "minimum": 10,
+          "description": "Maximum completion length in auto mode (characters). Longer output is cut at the last sentence end."
+        },
+        "spindle.maxChars.manual": {
+          "type": "number",
+          "default": 300,
+          "minimum": 10,
+          "description": "Maximum completion length in manual mode (characters). Longer output is cut at the last sentence end."
+        },
+        "spindle.contextWarnChars": {
+          "type": "number",
+          "default": 100000,
+          "description": "Warn in the sidebar when the context exceeds this many characters."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test out/test/",
+    "package": "vsce package --no-dependencies",
+    "test:e2e": "tsc -p . && node out/test/e2e/run.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.100.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.9.0"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1B1F3B",
+    "theme": "dark"
+  }
+}

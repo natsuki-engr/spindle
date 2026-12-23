@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><clipPath id="cop"><path d="M96 70 C 140 98, 140 150, 96 178 C 52 150, 52 98, 96 70 Z"/></clipPath></defs>
+<rect width="256" height="256" rx="56" fill="#1B1F3B"/>
+<line x1="96" y1="42" x2="96" y2="214" stroke="#ECE6D6" stroke-width="10" stroke-linecap="round"/>
+<path d="M96 70 C 140 98, 140 150, 96 178 C 52 150, 52 98, 96 70 Z" fill="#F4A259"/>
+<g clip-path="url(#cop)"><line x1="36" y1="96" x2="156" y2="62" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="112" x2="156" y2="78" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="128" x2="156" y2="94" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="144" x2="156" y2="110" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="160" x2="156" y2="126" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="176" x2="156" y2="142" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="192" x2="156" y2="158" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/><line x1="36" y1="208" x2="156" y2="174" stroke="#C97A35" stroke-width="5" stroke-linecap="round"/></g>
+<ellipse cx="96" cy="194" rx="34" ry="10" fill="#ECE6D6"/>
+<path d="M126 124 C 144 118, 154 128, 172 128" fill="none" stroke="#F4A259" stroke-width="10" stroke-linecap="round"/>
+<line x1="186" y1="128" x2="190" y2="128" stroke="#8E93AE" stroke-width="10" stroke-linecap="round"/>
+<line x1="204" y1="128" x2="204" y2="128" stroke="#5E6383" stroke-width="10" stroke-linecap="round"/>
+<path d="M209 97 Q218 97 222 102 Q226 97 235 97 M222 102 V154 M209 159 Q218 159 222 154 Q226 159 235 159" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
