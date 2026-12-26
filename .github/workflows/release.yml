@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # trusted publishing to Open VSX
 
 concurrency:
   group: release
@@ -64,9 +65,7 @@ jobs:
         run: pnpm exec vsce publish --no-dependencies --packagePath "spindle-${{ steps.version.outputs.version }}.vsix"
 
       - name: Publish to Open VSX
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_TOKEN }}
-        run: pnpm exec ovsx publish "spindle-${{ steps.version.outputs.version }}.vsix"
+        run: pnpm exec ovsx publish --trusted-publishing "spindle-${{ steps.version.outputs.version }}.vsix"
 
       - name: Push the tag and create a GitHub release
         env:
